@@ -95,7 +95,7 @@ The digital value is `read()` just like any other file.  The interface will retu
 Before running the program, set the potentiometer to mid-scale.  As the program runs, the value on the A0 port will be printed once-per-second. The output will be displayed in the Helix App Cloud console. Turning the potentiometer to 0 will cause the program to end.  
 
 <center>
-![](https://github.com/wind-river-vxworks7/vxw-galileo2-adc-app/blob/master/images/ADC_out.png)
+![](https://github.com/wind-river-vxworks7/vxw-galileo2-adc-app/blob/master/images/ADC_Out.png)
 </center>
 
 ## Further Reading
