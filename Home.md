@@ -1,37 +1,33 @@
-# Galileo Gen2 ADC Example
+# Galileo Gen 2 ADC Example
 
-## Introduction
-
-This document describes an example program that shows how to use the Analog to Digital Converter (ADC) on an Intel Galileo Gen2 board.  It uses the VxWorks-7 IIO interface to read a voltage on Analog Port 0 (A0) and print the digital value.  We connect a potentiometer to A0.
+This example program demonstrates how to use the analog-to-digital converter (ADC) on an Intel Galileo Gen 2 board. It uses the VxWorks 7 IIO interface to read a voltage on analog port 0 (A0) and print the digital value. As part of the example, you connect a potentiometer to A0.
 
 ## Required Hardware
 
-In order to run this example you need:
+* an Intel Galileo Gen 2 board connected to the Helix App Cloud
+* A [Grove base shield](http://www.seeedstudio.com/depot/Grove-Base-Shield-p-754.html) plugged into the Galileo expansion connector
+* A [Grove rotary angle sensor](http://www.seeedstudio.com/depot/Grove-Rotary-Angle-Sensor-p-770.html) plugged into the A0 connector of the Grove adapter
 
-* Intel Galileo Gen2 board connected to the Helix Application Cloud.
-* A [Grove Base Shield](http://www.seeedstudio.com/depot/Grove-Base-Shield-p-754.html) plugged into the Galileo expansion connector
-* A [Grove Rotary Angle Sensor](http://www.seeedstudio.com/depot/Grove-Rotary-Angle-Sensor-p-770.html) plugged into the A0 connector of the Grove Adapter
+## Before you Begin
 
-Connect the supplied cable (not shown) between A0 and the potentiometer module.
+* Connect the supplied cable (not shown) between A0 and the potentiometer module.
 
 ![](https://github.com/wind-river-vxworks7/vxw-galileo2-adc-app/blob/master/images/intel-galileo-gen2-adc.png)
 
-
 ## Create the Project
 
-From the Helix App Cloud select __Create new project__. When the dialog box appears, enter a __Project name__, and select the _GalileoADC_ example from the drop-down of __Project templates__.
+1. From Helix App Cloud, select **Create new project**. 
+2. When the dialog box appears, enter a project name, and select the **Galileo ADC** example from the Project templates drop-down.
 
+## Description
 
-## Example Walk Through
-
-Most of the pins on the Galileo Gen2 Arduino interface have multiple functions.  Analog Port 0 is no exception.  So, before we can start using the Analog-to-Digital converter we will need to use GPIO to route some signals. GPIO49 will enable a pull-up resistor on the A0 input.  This table shows the setup we need:
+Most of the pins on the Galileo Gen 2 Arduino interface have multiple functions; analog port 0 is no exception. Therefore, before you can start using the analog-to-digital converter, you must use GPIO to route some signals. GPIO pin 49 enables a pull-up resistor on the A0 input. This following table shows the setup:
 
 | GPIO PIN | Direction | Value  |
 |:--------:|:---------:|:------:|
 |49        | Output    | 1      |
 
-
-### Step 1 - Allocate the Required Pins
+### Step 1: Allocate the Required Pins
 
 We need to set a GPIO pin 49 to enable the pull-up resistor on ADC port A0 of the Grove Base Shield.  This is implemented in the `setup()` function within main.c.  We use some helper functions from the [GalileoGPIO](galileo_gpio_example.md) to set these up.
 
