@@ -49,11 +49,11 @@ We need to set a GPIO pin 49 to enable the pull-up resistor on ADC port A0 of th
         fprintf(stderr, "Error setting GPIO %d value, errno = %d\n", gpionum, errno);
         return (1);
         }
-      
 ```
-### Step 2-Open the Analog to Digital Converter
 
-The aio0() function in main.c implements a loop that continuously reads the value on A0, prints it, and pauses for 1 second. The code block that `open()'s` the A0 input uses the *in_voltageN_raw* file:
+### Step 2: Open the Analog-to-Digital Converter
+
+The **aio0( )** function in **main.c** implements a loop that continuously reads the value on A0, prints it, and pauses for 1 second. The code block that uses the **open( )** function to open the A0 input uses the **in_voltageN_raw** file. For example:
 
 ``` cpp
    /* Open the ADC device 0, pin 0 */
@@ -61,9 +61,9 @@ The aio0() function in main.c implements a loop that continuously reads the valu
               O_RDONLY, 0664);
 ```
 
-### Step 3 - Read the Digital Value
+### Step 3: Read the Digital Value
 
-The digital value is `read()` just like any other file.  The interface will return the ASCII value of the current digital value corresponding to the level of the analog input.  The example program will do this in a continuous loop, printing the current digital value, until a 0 is read.
+The digital value is read like any other file. The interface returns the ASCII value of the current digital value corresponding to the level of the analog input. The example program does this in a continuous loop, printing the current digital value, until it reads a 0 value.
 
 ``` cpp
      while (1)
@@ -85,21 +85,17 @@ The digital value is `read()` just like any other file.  The interface will retu
         sleep(1);       /* Wait approx. 1 second */
 
         }
-
 ```
 
-Before running the program, set the potentiometer to mid-scale.  As the program runs, the value on the A0 port will be printed once-per-second. The output will be displayed in the Helix App Cloud console. Turning the potentiometer to 0 will cause the program to end.  
+Before running the program, set the potentiometer to mid-scale. As the program runs, the value on the A0 port is printed once per second. The output is displayed in the Helix App Cloud console. Turning the potentiometer to 0 causes the program to end.  
 
 <center>
 ![](https://github.com/wind-river-vxworks7/vxw-galileo2-adc-app/blob/master/images/ADC_Out.png)
 </center>
 
-## Further Reading
+## Additional Information
 
-Most of the physical pins on the Galileo Gen2 Board can perform more than one function.  The GPIO device driver is used to "steer" signals through various multiplexers and level-shifters to accomplish this.  Here are some good references:
+Most of the physical pins on the Galileo Gen 2 board can perform more than one function. The GPIO device driver is used to "steer" signals through various multiplexers and level-shifters to accomplish this. For more information, see the following references:
 
-
-* [Emutex Labs Getting Started With Intel Galileo Gen 2](http://www.emutexlabs.com/component/content/article?id=203:getting-started-with-intel-galileo-gen-2) This is a great page that describes how to use the board from Arduino or Linux.  VxWorks-7 follows what it says about Linux.
-* [Galileo Gen2 Schematics](http://download.intel.com/support/galileo/sb/galileo_fabh_schem_120514.pdf) for those like "Luke" that "use the source".   
-
-
+* [Emutex Labs Getting Started With Intel Galileo Gen 2](http://www.emutexlabs.com/component/content/article?id=203:getting-started-with-intel-galileo-gen-2) This is a great page that describes how to use the board from Arduino or Linux. (Use the documentation for Linux as a guideline for VxWorks 7.)
+* [Galileo Gen2 Schematics](http://download.intel.com/support/galileo/sb/galileo_fabh_schem_120514.pdf) (If you're like "Luke" and you want to "use the source".)  
