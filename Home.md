@@ -5,8 +5,8 @@ This example program demonstrates how to use the analog-to-digital converter (AD
 ## Required Hardware
 
 * an Intel Galileo Gen 2 board connected to the Helix App Cloud
-* A [Grove base shield](http://www.seeedstudio.com/depot/Grove-Base-Shield-p-754.html) plugged into the Galileo expansion connector
-* A [Grove rotary angle sensor](http://www.seeedstudio.com/depot/Grove-Rotary-Angle-Sensor-p-770.html) plugged into the A0 connector of the Grove adapter
+* a [Grove base shield](http://www.seeedstudio.com/depot/Grove-Base-Shield-p-754.html) plugged into the Galileo expansion connector
+* a [Grove rotary angle sensor](http://www.seeedstudio.com/depot/Grove-Rotary-Angle-Sensor-p-770.html) plugged into the A0 connector of the Grove adapter
 
 ## Before you Begin
 
