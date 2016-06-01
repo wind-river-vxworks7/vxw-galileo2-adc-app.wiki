@@ -28,7 +28,6 @@ Most of the pins on the Galileo Gen 2 Arduino interface have multiple functions;
 |49        | Output    | 1      |
 
 ## Procedure
-
 ### Step 1: Allocate the Required Pins
 
 We need to set a GPIO pin 49 to enable the pull-up resistor on ADC port A0 of the Grove Base Shield.  This is implemented in the `setup()` function within main.c.  We use some helper functions from the [GalileoGPIO](galileo_gpio_example.md) to set these up.
